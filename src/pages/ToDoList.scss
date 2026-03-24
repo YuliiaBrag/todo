@@ -1,0 +1,48 @@
+.todo-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+    font-family: "Roboto", sans-serif;
+    font-size: 20px;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 10px;
+  margin: 0;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.todo-list.failed {
+  background-color: #ffeaea;
+}
+
+.todo-list.complated {
+  background-color: #eaffea;
+}
+
+.todo-list.failed::before {
+  content: "Невыполненные задачи";
+  display: block;
+  background-color: #ff6b6b;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 8px 8px 0 0;
+  margin: -10px -10px 10px -10px;
+}
+
+.todo-list.complated::before {
+  content: "Выполненные задачи";
+  display: block;
+  background-color: #51cf66;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 8px 8px 0 0;
+  margin: -10px -10px 10px -10px;
+}
