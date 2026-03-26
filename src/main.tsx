@@ -1,45 +1,76 @@
-import { StrictMode, useState } from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.scss'
-import { ToDoList } from './pages/ToDoList'
-import type { ToDo } from "../src/models/todo-item"
-import { Form } from "../src/components/Form/form"
+import { HeroPage } from './pages/heropage'
+import { RouterProvider, createBrowserRouter } from 'react-router-dom'
+import { HomePage } from './pages/homepage'
+import type { ToDo } from './models/todo-item'
+import { NotFound } from './pages/404'
+import { ItemDescription } from './pages/ItemsDescription'
+import { Layout } from './layout/Layout'
 
+const todos: ToDo[] = [
+  {
+    id: 0,
+    text: '1',
+    isDone: false
+  },
+  {
+    id: 1,
+    text: '2',
+    isDone: true
+  },
+  {
+    id: 2,
+    text: '3',
+    isDone: false
+  },
+  {
+    id: 3,
+    text: '4',
+    isDone: true
+  }
+]
 
-const App = () => {
-  const [todos, setTodos] = useState<ToDo[]>([])
-
-  const createNewToDo = (text: string) => {
-    const newToDo: ToDo = {
-      id: todos.length,
-      text: text,
-      isDone: false
-    }
-    setTodos([...todos, newToDo])
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    errorElement: <NotFound />,
+    children: [
+      {
+        path: '/',
+        element: <HomePage todos={todos} />
+      },
+      {
+        path: '/todo',
+        element: <HeroPage />,
+      },
+      {
+        path: '/list/:id',
+        element: <ItemDescription todos={todos} />
+      },
+    ]
+  },
+  {
+    path: '*',
+    element: <NotFound />
   }
-  const updateToDo = (toDoItem: ToDo) => {
-    const newTodos = todos.map((todo) => {
-      if (todo.id === toDoItem.id) {
-        todo.isDone = !todo.isDone
-      }
-      return todo
-    })
-    setTodos(newTodos)
-  }
-  const deleteToDo = (toDoItem: ToDo) => {
-    const newTodos = todos.filter((todos) => todos.id !== toDoItem.id)
-    setTodos(newTodos)
-  }
-  return (
-    <>
-      <Form createNewToDo={createNewToDo} />
-      <ToDoList todos={todos} updateToDo={updateToDo} deleteToDo={deleteToDo} />
-    </>
-  )
-}
+], {
+  basename: '/app'
+})
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <RouterProvider router={router}/>
+    {/* <BrowserRouter>
+      <Header />
+      <Routes>
+        <Route path='/' element={<HomePage todos={todos} />}></Route>
+        <Route path='/list/:id' element={<ItemDescription todos={todos} />}></Route>
+        <Route path='/todo' element={<HeroPage />}></Route>
+        <Route path='*' element={<NotFound />}></Route>
+      </Routes>
+    </BrowserRouter> */}
   </StrictMode>,
 )

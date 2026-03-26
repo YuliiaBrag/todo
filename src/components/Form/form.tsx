@@ -19,7 +19,9 @@ export const Form = (props: {createNewToDo: Function }) => {
                 <label htmlFor="">
                     <input value={text} type="text" onChange={(e) => setText(e.target.value)}/>
                     <button onClick={() => toast("Add new task!", { position: "bottom-right" })}></button>
+
                     <ToastContainer />
+
                 </label>
             </form>
         </div>

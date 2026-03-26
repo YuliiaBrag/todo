@@ -1,7 +1,6 @@
-import { ToDoListItem } from "../components/ToDoListItem/ToDoListItem"
+import { ToDoListItem } from "../ToDoListItem/ToDoListItem"
 import './ToDoList.scss'
-import type { ToDo } from "../models/todo-item"
-
+import type { ToDo } from "../../models/todo-item"
 
 export const ToDoList = (props: { todos: ToDo[], updateToDo: Function, deleteToDo: Function}) => {
     
@@ -25,13 +24,16 @@ export const ToDoList = (props: { todos: ToDo[], updateToDo: Function, deleteToD
     }
 
     return (
-        <div className="todo-container">
-            <ul className="todo-list failed">
-                {checkedList()}
-            </ul>
-            <ul className="todo-list complated">
-                {unCheckedList()}
-            </ul>
-        </div>
+        <>
+ 
+            <div className="todo-container">
+                <ul className="todo-list failed">
+                    {checkedList()}
+                </ul>
+                <ul className="todo-list complated">
+                    {unCheckedList()}
+                </ul>
+            </div>
+        </>
     )
 }
